@@ -76,6 +76,16 @@ body:has(.card[data-color="green"]:hover) {
         @apply py-3 px-6 rounded-lg text-blue-500 text-center font-semibold sm:w-1/2 w-[90%] -bottom-5 absolute mx-auto right-0 left-0 flex justify-center items-center gap-3;
     }
 
+    .action-arrow {
+        width: 18px;
+        height: 18px;
+        border-right: 3px solid #406aff;
+        border-top: 3px solid #406aff;
+        transform: rotate(45deg);
+        flex-shrink: 0;
+        display: block;
+    }
+
     .cta {
         @apply w-full flex items-center md:flex-row flex-col sm:mt-16 mt-8 gap-7;
     }
