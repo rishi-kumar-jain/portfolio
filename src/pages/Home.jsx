@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useState, useRef } from 'react'
+import { Suspense, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import Loader from '../component/Loader'
 //suspense used as the wrapper for rendering the loading screen
@@ -8,13 +8,8 @@ import Island from '../models/Island'
 import { OrbitControls } from '@react-three/drei'
 import Sky from './../models/Sky';
 import Bird from './../models/Bird';
-// import song from "../assets/song.mp3";
-import sakura from "../assets/sakura.mp3";
-
-
 import Plane from './../models/Plane';
 import HomeInfo from './../component/HomeInfo';
-import { soundoff, soundon } from '../assets/icons'
 
 
 
@@ -24,30 +19,9 @@ import { soundoff, soundon } from '../assets/icons'
 
 
 const Home = () => {  
-  const audioRef = useRef(new Audio(sakura));
-  audioRef.current.volume = 0.4;
-  audioRef.current.loop = true;
   const [isRotating , setIsRotating] = useState(false);
 
   const [currentStage, setCurrentStage] = useState(1); 
-  
-  const [isPlayingMusic, setIsPlayingMusic] = useState(false);
-  
-useEffect(() => {
-  console.log("useEffect triggered");
-  if (isPlayingMusic) {
-    console.log("Playing audio");
-    audioRef.current.play();
-  }
-
-  return () => {
-    console.log("Cleanup function");
-    audioRef.current.pause();
-  };
-}, [isPlayingMusic]);
-
-
-
   const adjustIslandForScreenSize = () =>{
     let screenScale=null;
     let screenPosition = [0, -12, -30];
@@ -132,14 +106,6 @@ useEffect(() => {
       </Suspense>
 
      </Canvas>
-     <div className='absolute bottom-2 left-2' >
-      <img 
-      src={!isPlayingMusic ? soundoff : soundon} 
-      alt="soundon" 
-      className='w-10 h-10 cursor-pointer object-contain'
-      onClick={()=> setIsPlayingMusic(!isPlayingMusic)}
-      />
-     </div>
     </section>
   )
 }
