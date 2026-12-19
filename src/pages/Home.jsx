@@ -21,6 +21,8 @@ import { soundoff, soundon } from '../assets/icons'
 
 
 
+
+
 const Home = () => {  
   const audioRef = useRef(new Audio(sakura));
   audioRef.current.volume = 0.4;
@@ -48,15 +50,15 @@ useEffect(() => {
 
   const adjustIslandForScreenSize = () =>{
     let screenScale=null;
-    let screenPosition = [0, -6.5, -43];
-    let rotation = [0.1, 4.7, 0];
+    let screenPosition = [0, -12, -30];
+    let rotation = [0.1, 1, 0];
 
     if(window.innerWidth < 768){
-      screenScale = [0.9, 0.9, 0.9];
+      screenScale = [1, 1, 1];
+      screenPosition = [0, -2, -25];
       
     }else{
-      screenScale = [1, 1, 1];
-      
+      screenScale = [3, 5, 4];
     }
 
     return [screenScale, screenPosition, rotation];
@@ -107,9 +109,8 @@ useEffect(() => {
         <hemisphereLight skyColor="#b1e1ff" groundColor="#000000" intensity={1}/>
         {/* <OrbitControls /> */}
 
-        
-        <Bird 
-        />
+        <Bird orbitCenter={islandPosition} />
+
         <Sky 
         isRotating = {isRotating}/>
         
@@ -121,13 +122,13 @@ useEffect(() => {
         setIsRotating={setIsRotating}
         setCurrentStage={setCurrentStage}
         />
-       <Plane 
+       {/* <Plane 
        isRotating={isRotating}
        position={planePosition}
        scale={planeScale}
        rotation={[0,20,0]}
 
-       />
+       /> */}
       </Suspense>
 
      </Canvas>

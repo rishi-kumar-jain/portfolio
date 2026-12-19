@@ -11,7 +11,10 @@ import React, { useRef , useEffect} from "react";
 import { useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 
-import islandScene from '../assets/3d/island.glb'
+// import islandScene from '../assets/3d/island.glb'
+import islandScene from '../assets/3d/samudra.glb'
+// import islandScene from '../assets/3d/360.glb'
+
 
 
 import {a} from '@react-spring/three'
@@ -22,7 +25,7 @@ const Island = ({isRotating, setIsRotating, setCurrentStage, ...props})=>{
   const islandRef = useRef();
 
   const {gl , viewport} = useThree();
-  const { nodes, materials } = useGLTF(islandScene);
+  const { scene } = useGLTF(islandScene);
   
   const lastX = useRef(0);
   const rotationSpeed = useRef(0);
@@ -31,6 +34,7 @@ const Island = ({isRotating, setIsRotating, setCurrentStage, ...props})=>{
 
 
     const handlePointerDown = (e)=>{
+        if (e.button !== 0) return;
         e.stopPropagation();
         e.preventDefault();
         setIsRotating(true);
@@ -40,11 +44,19 @@ const Island = ({isRotating, setIsRotating, setCurrentStage, ...props})=>{
         lastX.current = clientX;
     }
     const handlePointerUp = (e)=>{
-
+        if (e.button !== 0) return;
         e.stopPropagation();
         e.preventDefault();
         setIsRotating(false);
 
+    };
+
+    const handleContextMenu = (event)=>{
+        event.preventDefault();
+    };
+
+    const handleWindowBlur = ()=>{
+        setIsRotating(false);
     };
         
 const handlePointerMove = (event) => {
@@ -91,18 +103,23 @@ const handlePointerMove = (event) => {
         }
     }
 
-    useFrame(()=>{
-        if(!isRotating){
-            rotationSpeed.current *= dampingFactor;
+    useFrame((_, delta)=>{
+        if(isRotating){
+            return;
+        }
 
+        const baseRotationSpeed = 0.25;
 
-            if(Math.abs(rotationSpeed.current) < 0.001){
-                rotationSpeed.current = 0;
-            }
+        const damping = Math.pow(dampingFactor, delta * 60);
+        rotationSpeed.current *= damping;
 
-            islandRef.current.rotation.y += rotationSpeed.current;
-        }else{
-      // When rotating, determine the current stage based on island's orientation
+        if(Math.abs(rotationSpeed.current) < 0.001){
+            rotationSpeed.current = 0;
+        }
+
+        islandRef.current.rotation.y +=
+          (baseRotationSpeed + rotationSpeed.current) * delta;
+
       const rotation = islandRef.current.rotation.y;
 
       /**
@@ -140,57 +157,34 @@ const handlePointerMove = (event) => {
           break;
         default:
           setCurrentStage(null);
-      }}
+      }
     });
     
     useEffect(()=>{
         document.addEventListener('pointerdown', handlePointerDown);
         document.addEventListener('pointerup', handlePointerUp);
         document.addEventListener('pointermove', handlePointerMove);
+        document.addEventListener('contextmenu', handleContextMenu);
         document.addEventListener('keydown', handleKeyDown);
         document.addEventListener('keyup', handleKeyUp);
+        window.addEventListener('blur', handleWindowBlur);
 
 
         return ()=>{
             document.removeEventListener('pointerdown', handlePointerDown);
             document.removeEventListener('pointerup', handlePointerUp);
             document.removeEventListener('pointermove', handlePointerMove);
+            document.removeEventListener('contextmenu', handleContextMenu);
             document.removeEventListener('keydown', handleKeyDown);
             document.removeEventListener('keyup', handleKeyUp);
+            window.removeEventListener('blur', handleWindowBlur);
         }
 
     }, [gl, handlePointerDown, handlePointerMove, handlePointerMove]);
 
   return (
     <a.group {...props} ref={islandRef}>
-      <mesh
-        geometry={nodes.polySurface944_tree_body_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.polySurface945_tree1_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.polySurface946_tree2_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.polySurface947_tree1_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.polySurface948_tree_body_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.polySurface949_tree_body_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
-      <mesh
-        geometry={nodes.pCube11_rocks1_0.geometry}
-        material={materials.PaletteMaterial001}
-      />
+      <primitive object={scene} />
     </a.group>
   );
 }

@@ -15,24 +15,25 @@ const InfoBox = ({text, link , btnText}) => (
 
 const renderContent = {
     1:(
-        <h1 className='w-[500px] sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5'>
-            Hey, I am <span className='font-semibold'>Rishi</span>👨🏻‍💻
-            <br />  A fresh face in the coding cosmos, eager to learn, grow, and contribute my zest for innovation to the tech world.
-        </h1>
+        
+        <InfoBox text="From backend development and cloud-powered applications to algorithmic problem-solving, I've worked across different layers of software engineering. I enjoy connecting the dots and building things that work beyond just the code."
+       link="/projects"
+       btnText="Visit my portfolio"
+       
+       />
     ),
     2:(
-       <InfoBox text="Persistent in my coding odyssey, I'm on a perpetual quest for knowledge and skill enhancement. Every line of code is a step forward in my evolving development narrative." 
+       <InfoBox text="Been on the other side of deadlines, APIs, and production bugs. Now exploring computer science at a deeper level at MANIT — still building, still breaking, still learning." 
        link="/about"
        btnText="Learn More"
        
        />
     ),
     3:(
-        <InfoBox text="A versatile learner, I've mastered diverse technologies through hands-on projects, showcasing my adaptability and commitment to impactful solutions. Eager to bring this dynamic skill set to contribute effectively to your team"
-       link="/projects"
-       btnText="Visit my portfolio"
-       
-       />
+        <h1 className='w-[500px] sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5'>
+            Hey, I am <span className='font-semibold'>Rishi</span>👨🏻‍💻
+            <br /> From algorithms to applications, I love the art of turning complex problems into elegant engineering solutions.
+        </h1>
     ),
     4:(
         <InfoBox text="Feel free to reach out—I'm ready to make a meaningful impact." 

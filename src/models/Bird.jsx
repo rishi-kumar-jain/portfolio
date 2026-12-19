@@ -1,11 +1,13 @@
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import birdScene from '../assets/3d/bird.glb';
 import { useGLTF, useAnimations } from '@react-three/drei';
 import { useFrame } from '@react-three/fiber';
 
-const Bird = () => {
+const Bird = ({ orbitCenter = [0, -12, -30] }) => {
     const { scene, animations } = useGLTF(birdScene);
-    const birdRef = useRef(); 
+    const birdRef = useRef();
+    const secondBirdRef = useRef();
+    const secondBirdScene = useMemo(() => scene.clone(true), [scene]);
     const {actions} = useAnimations(animations, birdRef);      
         useEffect(()=>{
        
@@ -13,40 +15,33 @@ const Bird = () => {
        
     }, []);
 
-  useFrame(({ clock, camera }) => {
-    // Update the Y position to simulate bird-like motion using a sine wave
-    birdRef.current.position.y = Math.sin(clock.elapsedTime) * 0.2 + 2;
+  useFrame(({ clock }) => {
+    const time = clock.elapsedTime * 0.45;
+    const progress = (Math.sin(time) + 1) / 2;
 
-    // Check if the bird reached a certain endpoint relative to the camera
-    if (birdRef.current.position.x > camera.position.x + 10) {
-      // Change direction to backward and rotate the bird 180 degrees on the y-axis
-      birdRef.current.rotation.y = Math.PI;
-    } else if (birdRef.current.position.x < camera.position.x - 10) {
-      // Change direction to forward and reset the bird's rotation
-      birdRef.current.rotation.y = 0;
-    }
+    const x = orbitCenter[0] - 24 + progress * 48;
+    const y = orbitCenter[1] + 12 + Math.sin(progress * Math.PI) * 8;
+    const z = orbitCenter[2] - 8;
+    const movingRight = Math.cos(time) > 0;
 
-    // Update the X and Z positions based on the direction
-    if (birdRef.current.rotation.y === 0) {
-      // Moving forward
-      birdRef.current.position.x += 0.01;
-      birdRef.current.position.z -= 0.01;
-    } else {
-      // Moving backward
-      birdRef.current.position.x -= 0.01;
-      birdRef.current.position.z += 0.01;
-    }
+    birdRef.current.position.set(x - 2.5, y - 1, z);
+    secondBirdRef.current.position.set(x + 2.5, y + 0.8, z - 1);
+
+    birdRef.current.rotation.y = movingRight ? 0 : Math.PI;
+    secondBirdRef.current.rotation.y = birdRef.current.rotation.y;
+    birdRef.current.rotation.z = Math.sin(time * 2) * 0.06;
+    secondBirdRef.current.rotation.z = -birdRef.current.rotation.z;
   });
 
   return (
-    <mesh 
-    
-    position={[-5,2,1]} 
-    scale={[0.003,.003,.003]}
-    ref={birdRef}
-    >
+    <>
+      <mesh scale={[.025,.025,.025]} ref={birdRef}>
         <primitive object={scene} />
-    </mesh>
+      </mesh>
+      <mesh scale={[.025,.025,.025]} ref={secondBirdRef}>
+        <primitive object={secondBirdScene} />
+      </mesh>
+    </>
         
     
   )
