@@ -208,8 +208,8 @@ export const experiences = [
       "Building production-grade backend systems for enterprise HR and AI-driven platforms using Python, C#, ASP.NET Core, FastAPI, and PostgreSQL.",
       "Developed and owned the Intellihire ATS backend, including AI-generated assessments and the complete recruitment lifecycle.",
       "Built employee offboarding and confirmation workflows with SQL Server and REST APIs.",
-      "Automated AWS scheduling with Lambda and EventBridge, and implemented CloudWatch monitoring and API Gateway security.",
-      "Implemented RAG-based project health tracking for real-time status and executive reporting.",
+      "Automated AWS scheduling with Lambda and EventBridge, and implemented CloudWatch monitoring and API Gateway security."
+     
     ],
   },
   {
