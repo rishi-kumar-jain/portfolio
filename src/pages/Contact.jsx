@@ -77,7 +77,7 @@ const Contact = () => {
 
 
   return (
-    <section className='relative flex lg:flex-row flex-col max-container h-[100vh] '> 
+    <section className='relative flex lg:flex-row flex-col max-container min-h-[100svh] h-auto pb-12 lg:pb-16'>
     {alert.show && <Alert {...alert}/>}
     
         <div className="flex-1 min-w-[50%] flex flex-col">

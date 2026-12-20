@@ -1,4 +1,4 @@
-import { Suspense, useState } from 'react'
+import { Suspense, useEffect, useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import Loader from '../component/Loader'
 //suspense used as the wrapper for rendering the loading screen
@@ -22,12 +22,20 @@ const Home = () => {
   const [isRotating , setIsRotating] = useState(false);
 
   const [currentStage, setCurrentStage] = useState(1); 
+  const [viewportWidth, setViewportWidth] = useState(window.innerWidth);
+
+  useEffect(() => {
+    const handleResize = () => setViewportWidth(window.innerWidth);
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
   const adjustIslandForScreenSize = () =>{
     let screenScale=null;
     let screenPosition = [0, -12, -30];
     let rotation = [0.1, 1, 0];
 
-    if(window.innerWidth < 768){
+    if(viewportWidth < 768){
       screenScale = [1, 1, 1];
       screenPosition = [0, -2, -25];
       
@@ -43,7 +51,7 @@ const Home = () => {
     let screenScale,  screenPosition ;
 
 
-    if(window.innerWidth < 768){
+    if(viewportWidth < 768){
       screenScale = [1.5, 1.5, 1.5];
       screenPosition=[0 , -1.5, 0];
       
@@ -64,8 +72,8 @@ const Home = () => {
 
   return (
     
-    <section className='w-full h-screen relative'>
-    <div className='absolute top-28 left-0 right-0 z-10 flex items-center justify-center'>
+    <section className='w-full h-[100svh] min-h-[480px] relative overflow-hidden'>
+    <div className='absolute top-20 sm:top-28 left-0 right-0 z-10 flex items-center justify-center'>
       {currentStage && <HomeInfo currentStage={currentStage} />}
     </div>
 

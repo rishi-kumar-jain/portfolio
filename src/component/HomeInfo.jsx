@@ -17,7 +17,7 @@ const InfoBox = ({text, link , btnText}) => (
 
 const renderContent = {
     1:(
-          <h1 className='w-[500px] sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-8 text-white mx-5'>
+          <h1 className='w-[calc(100%-2rem)] max-w-[500px] text-sm sm:text-xl sm:leading-snug text-center neo-brutalism-blue py-4 px-4 sm:px-8 text-white mx-4'>
             Hey, I am <span className='font-semibold'>Rishi</span>👨🏻‍💻
             <br /> From algorithms to applications, I love the art of turning complex problems into elegant engineering solutions.
         </h1>
