@@ -1,7 +1,8 @@
 import { useGLTF } from '@react-three/drei'
 import React, { useRef } from 'react'
 // import skyScene from '../assets/3d/galactic_incident.glb'
-import skyScene from '../assets/3d/skyfinal.glb'
+import skyScene from '../assets/3d/skyfinal.optimized.glb'
+
 import { useFrame } from '@react-three/fiber';
 
 

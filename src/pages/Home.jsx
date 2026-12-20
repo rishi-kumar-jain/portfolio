@@ -5,7 +5,7 @@ import Loader from '../component/Loader'
 //Loader - while the 3d model is loading even if optimised will take some time in 
 //loading so used this
 import Island from '../models/Island'
-import { OrbitControls } from '@react-three/drei'
+import { AdaptiveDpr } from '@react-three/drei'
 import Sky from './../models/Sky';
 import Bird from './../models/Bird';
 import Plane from './../models/Plane';
@@ -71,9 +71,16 @@ const Home = () => {
 
      <Canvas 
      className={`w-full h-full bg-transparent ${isRotating ? 'cursor-grabbing' :' cursor-grab'}`}
-     camera={{near: 0.1, far: 1000}}>  
+     camera={{near: 0.1, far: 1000}}
+     dpr={[1, 1.5]}
+     gl={{
+       alpha: true,
+       antialias: false,
+       powerPreference: 'high-performance'
+     }}>
 
       <Suspense fallback={<Loader />}>
+        <AdaptiveDpr />
 
         {/* sunlight */}
         <directionalLight position={[1,1,1]} intensity={2}/>

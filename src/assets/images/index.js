@@ -8,6 +8,8 @@ import incedo from "./incedo-logo.png";
 import bolt from "./bolt.png";
 import abm from "./abm.png";
 import netflix from "./netflix.svg";
+import manit from "./manit.png";
+import iet from "./iet.png";
 export {
   hero,
   meta,
@@ -19,4 +21,6 @@ export {
   bolt,
   abm,
   netflix,
+  manit,
+  iet,
 };

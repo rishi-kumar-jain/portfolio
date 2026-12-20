@@ -7,6 +7,8 @@ import {
   shopify,
   starbucks,
   tesla,
+  manit,
+  iet,
 } from "../assets/images";
 import {
   captisync,
@@ -35,9 +37,41 @@ import {
   threads,
   typescript,
   devspace,
+  nitBhopal,
+  davv,
+  cplusplus,
+  dotnet,
+  python,
+  sql,
+  aws,
 } from "../assets/icons";
 
 export const skills = [
+  {
+    imageUrl: aws,
+    name: "AWS",
+    type: "Cloud",
+  },
+  {
+    imageUrl: cplusplus,
+    name: "C++",
+    type: "Programming",
+  },
+  {
+    imageUrl: dotnet,
+    name: ".NET",
+    type: "Backend",
+  },
+  {
+    imageUrl: python,
+    name: "Python",
+    type: "Backend",
+  },
+  {
+    imageUrl: sql,
+    name: "SQL",
+    type: "Database",
+  },
   {
     imageUrl: css,
     name: "CSS",
@@ -98,16 +132,7 @@ export const skills = [
     name: "React",
     type: "Frontend",
   },
-  {
-    imageUrl: redux,
-    name: "Redux",
-    type: "State Management",
-  },
-  {
-    imageUrl: sass,
-    name: "Sass",
-    type: "Frontend",
-  },
+
   {
     imageUrl: tailwindcss,
     name: "Tailwind CSS",
@@ -162,16 +187,43 @@ export const experiences = [
   //     ],
   //   },
   {
-    title: "Software Engineer Trainee",
-    company_name: "Incedo",
+    title: "B.E. in Information Technology",
+    company_name: "Institute of Engineering and Technology, DAVV, Indore",
+    icon: iet,
+    iconBg: "#7c2d12",
+    iconFill: true,
+    date: "2020 - 2024",
+    points: [
+      "Completed a Bachelor of Engineering in Information Technology with a CGPA of 8.53/10.",
+      "Built a strong foundation in software development, databases, computer networks, and problem-solving.",
+    ],
+  },
+  {
+    title: "Software Development Engineer",
+    company_name: "Incedo Inc.",
     icon: incedo,
     iconBg: "#0072ff",
-    date: "July - present",
+    date: "5 January 2025 - Present",
     points: [
-      "Developing and maintaining web applications using React.js and other related technologies.",
-      "Collaborating with cross-functional teams including designers, product managers, and other developers to create high-quality products.",
-      "Implementing responsive design and ensuring cross-browser compatibility.",
-      "Participating in code reviews and providing constructive feedback to other developers.",
+      "Building production-grade backend systems for enterprise HR and AI-driven platforms using Python, C#, ASP.NET Core, FastAPI, and PostgreSQL.",
+      "Developed and owned the Intellihire ATS backend, including AI-generated assessments and the complete recruitment lifecycle.",
+      "Built employee offboarding and confirmation workflows with SQL Server and REST APIs.",
+      "Automated AWS scheduling with Lambda and EventBridge, and implemented CloudWatch monitoring and API Gateway security.",
+      "Implemented RAG-based project health tracking for real-time status and executive reporting.",
+    ],
+  },
+  {
+    title: "M.Tech, Computer Networking",
+    company_name: "NIT Bhopal (Maulana Azad National Institute of Technology)",
+    icon: manit,
+    iconBg: "#163a8f",
+    iconFill: true,
+    date: "13 August 2026 - Present",
+    points: [
+      "Pursuing M.Tech in Computer Networking under the Computer Science and Engineering Department.",
+      "Studying computer networks, intelligent systems, and advanced computer science concepts.",
+      "Actively learning machine learning, its mathematical foundations, models, and practical applications.",
+      "Exploring the intersection of software engineering, networking, machine learning, and next-generation computing.",
     ],
   },
 ];

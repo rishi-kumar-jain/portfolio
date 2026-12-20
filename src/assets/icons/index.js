@@ -28,6 +28,13 @@ import soundon from "./soundon.png";
 import soundoff from "./soundoff.png";
 import captisync from "./captisync.svg";
 import devspace from "./devspace.svg";
+import nitBhopal from "./nit-bhopal.svg";
+import davv from "./davv.svg";
+import cplusplus from "./cplusplus.svg";
+import dotnet from "./dotnet.svg";
+import python from "./python.svg";
+import sql from "./sql.svg";
+import aws from "./aws.svg";
 export {
   css,
   express,
@@ -59,4 +66,11 @@ export {
   soundoff,
   captisync,
   devspace,
+  nitBhopal,
+  davv,
+  cplusplus,
+  dotnet,
+  python,
+  sql,
+  aws,
 };
