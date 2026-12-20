@@ -203,7 +203,7 @@ export const experiences = [
     company_name: "Incedo Inc.",
     icon: incedo,
     iconBg: "#0072ff",
-    date: "5 January 2025 - Present",
+    date: "5 January 2025 - 10 August 2026",
     points: [
       "Building production-grade backend systems for enterprise HR and AI-driven platforms using Python, C#, ASP.NET Core, FastAPI, and PostgreSQL.",
       "Developed and owned the Intellihire ATS backend, including AI-generated assessments and the complete recruitment lifecycle.",
